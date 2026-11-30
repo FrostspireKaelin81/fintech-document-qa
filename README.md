@@ -34,3 +34,8 @@ That's the minimal version. Before running this for real: The details below appl
 **Fintech Document Qa: AI calls & cost**
 - **Fintech Document Qa:** AI is OpenAI-compatible: keep your OpenAI client, just set `base_url="https://api.infrai.cc/v1"`. `model:"auto"` routes to the best/cheapest live vendor; pin `"deepseek-chat"`/`"gpt-4o-mini"` when you need to.
 - **Fintech Document Qa:** Every response carries cost/vendor in the extra `infrai` field + `X-Infrai-*` headers; pick the cheapest model that works and watch `GET /v1/account/usage`.
+
+## Common questions
+
+**Why is there no client library in the dependencies?**  
+One is not needed: the call is a single HTTPS call inside `src/infrai_client.ts`, and `npx tsx` is the only tooling involved. For a payment document QA example that is the entire dependency story.
